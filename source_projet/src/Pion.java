@@ -22,7 +22,7 @@ public class Pion
     }
 
     public String toString(){
-        return "La couleur du pion est : " + couleur;
+        return "La couleur du pion est : " + couleur + "\n" + "Le mouvement du pion est : " + mvt + "\n" + "Le mouvemnt Prise est : " + mvtPrise;
     }
 
 }

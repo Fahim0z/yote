@@ -7,22 +7,22 @@ public class Pion
     private CouleurPion couleur;//blanc, noir
 
     public Pion(CouleurPion couleur){
-	//A completer
+	    this.couleur = couleur;
     }
     
     public int getMvt() {
-	//A completer
+	    return mvt;
     }
     public int getMvtPrise() {
-	//A completer
+	    return mvtPrise;
     }
 
     public CouleurPion getCouleur() {
-        //A completer
+        return couleur;
     }
 
     public String toString(){
-        //A completer
+        return "La couleur du pion est : " + couleur;
     }
 
 }

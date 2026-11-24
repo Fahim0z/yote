@@ -1,9 +1,8 @@
-import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-
 import static java.lang.String.valueOf;
+import javax.swing.*;
 
 public class Case extends JButton implements ActionListener {
 
@@ -19,39 +18,57 @@ public class Case extends JButton implements ActionListener {
     private int ordonnee;
 
 
-    public Case(Color couleur, int abs, int ord, int typeCase) {
-	// A completer
-	this.setBackground(couleur);
-        if (typeCase == 0)
-            this.setPreferredSize(new Dimension(100, 100));
-        else
-            this.setPreferredSize(new Dimension(50, 50));
+    public Case(Color couleurFond, int abscisse, int ordonnee, int typeCase) {
+	   this.couleurFond = couleurFond;
+       this.abscisse = abscisse;
+       this.ordonnee = ordonnee;
+       this.typeCase = typeCase;
 
-        addActionListener(this);
+	   this.setBackground(couleurFond);
+           if (typeCase == 0)
+               this.setPreferredSize(new Dimension(100, 100));
+           else
+               this.setPreferredSize(new Dimension(50, 50));
+
+           addActionListener(this);
     }
 
     public Pion getPion() {
-        // A completer
+        return pion;
     }
 
     public void setPion(Pion p) {
-        // A completer
+        this.pion = p;
+
+        
+
+        if (!isOccupe()) {
+           this.setIcon(null);              
+        } else if (p.getCouleur() == CouleurPion.blanc) {
+           this.setIcon(new ImageIcon("source_projet/Icones/zebre.png"));
+        } else {
+           this.setIcon(new ImageIcon("source_projet/Icones/guepard.png"));
+        }
     }
 
     public int getAbscisse() {
-        // A completer
+        return abscisse;
     }
 
     public int getTypeCase() {
-        // A completer
+        return typeCase;
     }
 
     public int getOrdonnee() {
-        // A completer
+        return ordonnee;
     }
 
     public boolean isOccupe() {
-	// A completer      
+	    if (pion != null) {
+            return true;
+        } else {
+            return false;
+        }       
     }
 
 
@@ -179,7 +196,7 @@ public class Case extends JButton implements ActionListener {
     }
 
     public String toString(){
-	// A completer
+	    return "CouleurFond : " + couleurFond + "\nAbscisse : " + abscisse + "\nOrdonnée : " + ordonnee + "\nTypeCase : " + typeCase;
     }
 }
 

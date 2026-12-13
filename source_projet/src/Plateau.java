@@ -194,7 +194,28 @@ public class Plateau extends JPanel {
     }
 
     public void reinitialiser() {
-    
+        
+        for (int i = 0; i < 6; i++) {
+            for (int j = 0; j < 5; j++) {
+                monPlateau[i][j].setPion(null);
+                monPlateau[i][j].setBorder(Yote.empty);
+            }
+        }
+
+        for (int i = 0; i < 12; i++) {
+            Case caseBlanc = (Case) Yote.stockBlanc.getComponent(i);
+            caseBlanc.setPion(new Pion(CouleurPion.blanc));
+
+            Case caseNoir = (Case) Yote.stockNoir.getComponent(i);
+            caseNoir.setPion(new Pion(CouleurPion.noir));
+        }
+
+        Yote.nbPionBlanc = 12;
+        Yote.nbPionNoir = 12;
+        Yote.scoreBlanc.setText("Score Joueur Blanc \n " + Yote.nbPionBlanc);
+        Yote.scoreNoir.setText("Score Joueur Noir \n" + Yote.nbPionNoir);
+        Yote.joueur = CouleurPion.blanc;
+        Yote.etat = 0;
     }
 
 }

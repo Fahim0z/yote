@@ -1,6 +1,6 @@
+import java.awt.*;
 import javax.swing.*;
 import javax.swing.border.Border;
-import java.awt.*;
 
 public class Yote
 {
@@ -27,7 +27,7 @@ public class Yote
     public static JLabel scoreNoir;
 
     public static Border redline = BorderFactory.createLineBorder(Color.red, 10, false);
-    public static Border empty = BorderFactory.createEmptyBorder();
+    public static Border empty = UIManager.getBorder("Button.border");
 
     
     public static void main(String[] args) {

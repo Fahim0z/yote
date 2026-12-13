@@ -41,12 +41,21 @@ public class Case extends JButton implements ActionListener {
     public void setPion(Pion p) {
         this.pion = p;
 
-        if (!isOccupe()) {
-           this.setIcon(null);              
-        } else if (p.getCouleur() == CouleurPion.blanc) {
-           this.setIcon(new ImageIcon("source_projet/Icones/zebre.png"));
+        int taille;
+        if (typeCase == 0) {
+            taille = 90;
         } else {
-           this.setIcon(new ImageIcon("source_projet/Icones/guepard.png"));
+            taille = 45;
+        }
+
+        if (!isOccupe()) {
+           this.setIcon(null);
+        } else if (p.getCouleur() == CouleurPion.blanc) {
+           Image image = new ImageIcon("source_projet/Icones/zebre.png").getImage();
+           this.setIcon(new ImageIcon(image.getScaledInstance(taille, taille, Image.SCALE_SMOOTH)));
+        } else {
+           Image image = new ImageIcon("source_projet/Icones/guepard.png").getImage();
+           this.setIcon(new ImageIcon(image.getScaledInstance(taille, taille, Image.SCALE_SMOOTH)));
         }
     }
 

@@ -51,10 +51,10 @@ public class Case extends JButton implements ActionListener {
         if (!isOccupe()) {
            this.setIcon(null);
         } else if (p.getCouleur() == CouleurPion.blanc) {
-           Image image = new ImageIcon("source_projet/Icones/zebre.png").getImage();
+           Image image = new ImageIcon("source_projet/Icones/jeton_blanc.png").getImage();
            this.setIcon(new ImageIcon(image.getScaledInstance(taille, taille, Image.SCALE_SMOOTH)));
         } else {
-           Image image = new ImageIcon("source_projet/Icones/guepard.png").getImage();
+           Image image = new ImageIcon("source_projet/Icones/jeton_noir.png").getImage();
            this.setIcon(new ImageIcon(image.getScaledInstance(taille, taille, Image.SCALE_SMOOTH)));
         }
     }

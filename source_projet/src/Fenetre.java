@@ -62,6 +62,18 @@ public class Fenetre extends JFrame {
     score.add(Yote.scoreBlanc);
     score.add(Yote.scoreNoir);
     pane.add(score, BorderLayout.SOUTH);
+
+    // fond du jeu : gris anthracite et texte clair
+    Color fond = new Color(43, 43, 43);
+    Color texte = new Color(230, 230, 230);
+    fondBouton.setBackground(fond);
+    fondPlateau.setBackground(fond);
+    score.setBackground(fond);
+    Yote.unPlateau.setBackground(fond);
+    Yote.stockBlanc.setBackground(fond);
+    Yote.stockNoir.setBackground(fond);
+    Yote.scoreBlanc.setForeground(texte);
+    Yote.scoreNoir.setForeground(texte);
     }
 
 }

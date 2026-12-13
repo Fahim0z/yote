@@ -4,12 +4,12 @@ import javax.swing.border.Border;
 
 public class Yote
 {
-    public static int abs(int x) {//Retourne la valeur absolue de x
+    public static int abs(int x) {
         return (x<0 ? -x : x);
     }
 
-    public static int etat; // 0 au tour du joueur de selectionner sa piece,  1 en attente de la destination, 2 en attente de la selection du deuxième pion à prendre
-    public static CouleurPion joueur ; // 0 au joueur blanc, 1 au joueur noir
+    public static int etat; 
+    public static CouleurPion joueur ; 
 
     public static Case caseDep;
     public static Case caseArr;

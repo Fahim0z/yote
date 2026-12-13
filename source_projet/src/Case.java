@@ -23,6 +23,7 @@ public class Case extends JButton implements ActionListener {
        this.abscisse = abscisse;
        this.ordonnee = ordonnee;
        this.typeCase = typeCase;
+       
 
 	   this.setBackground(couleurFond);
            if (typeCase == 0)
@@ -39,8 +40,6 @@ public class Case extends JButton implements ActionListener {
 
     public void setPion(Pion p) {
         this.pion = p;
-
-        
 
         if (!isOccupe()) {
            this.setIcon(null);              
@@ -62,6 +61,8 @@ public class Case extends JButton implements ActionListener {
     public int getOrdonnee() {
         return ordonnee;
     }
+
+    
 
     public boolean isOccupe() {
 	    if (pion != null) {
@@ -158,7 +159,7 @@ public class Case extends JButton implements ActionListener {
                         Yote.casePrise.setPion(null);
                         if (Yote.joueur == CouleurPion.blanc) {
                             Yote.nbPionNoir--;
-                            if (Yote.nbPionBlanc == 0)
+                            if (Yote.nbPionNoir == 0)
                                 finPArtie = true;
                         } else {
                             Yote.nbPionBlanc--;
@@ -170,7 +171,7 @@ public class Case extends JButton implements ActionListener {
                             //ouvrir une boite de dialogue pour signifier que le partie est finie : 2 choix fermer le jeu ou recommencer
                             JOptionPane d = new JOptionPane(); // les textes figurant // sur les boutons
                             String lesTextes[] = {"Recommencer", "Fermer le jeu"}; // indice du bouton qui a été // cliqué ou CLOSED_OPTION
-                            int retour = d.showOptionDialog(this, "Partie terminée. Le joueur " + Yote.joueur + " a perdu !", "Fin de jeu", 1, 1, new ImageIcon(), lesTextes, lesTextes[0]);
+                            int retour = d.showOptionDialog(this, "Partie terminée. Le joueur " + Yote.joueur + " a gagné !", "Fin de jeu", 1, 1, new ImageIcon(), lesTextes, lesTextes[0]);
                             if (retour == 0) {
                                 Yote.unPlateau.reinitialiser();
                             } else {
